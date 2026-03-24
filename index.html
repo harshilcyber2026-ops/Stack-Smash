@@ -13,11 +13,6 @@
   <a href="#" class="nav-brand">
     <span class="bracket">[</span><span class="brand-flag">FLAG</span>VAULT<span class="bracket">]</span>
   </a>
-  <ul class="nav-links">
-    <li><a href="#">Challenges</a></li>
-    <li><a href="#" class="active">Stack Smash</a></li>
-    <li><a href="#">Scoreboard</a></li>
-  </ul>
   <div class="nav-status"><div class="status-dot"></div>SERVER ONLINE</div>
 </nav>
 
@@ -31,13 +26,6 @@
       There's a <code>win()</code> function that spawns a shell — just get there.
     </p>
   </header>
-
-  <div class="stats-strip">
-    <div class="stat-box"><span class="stat-val">300</span><span class="stat-label">Points</span></div>
-    <div class="stat-box"><span class="stat-val red">Medium</span><span class="stat-label">Difficulty</span></div>
-    <div class="stat-box"><span class="stat-val amber">43</span><span class="stat-label">Solves</span></div>
-    <div class="stat-box"><span class="stat-val">Pwn</span><span class="stat-label">Category</span></div>
-  </div>
 
   <!-- Connection + download row -->
   <div class="resource-bar">
@@ -354,54 +342,6 @@ FlagVault{r3t2w1n_cl4ss1c_st4ck_0v3rfl0w}</pre>
         <div class="cl-item"><span class="cl-icon">🔢</span><div class="cl-txt"><strong>p64()</strong> packs a 64-bit address as 8 little-endian bytes for sending over the wire</div></div>
         <div class="cl-item"><span class="cl-icon">🔒</span><div class="cl-txt"><strong>No PIE</strong> means <code>win()</code> always loads at the same address — read it once from <code>nm</code></div></div>
       </div>
-
-      <!-- Hints -->
-      <div class="sec-divider"><h3>Hints</h3></div>
-      <div class="hints-list">
-        <div class="hint-card">
-          <div class="hint-header" onclick="toggleHint(1)">
-            <span>💡 HINT 1</span>
-            <span class="hint-cost tag tag-green">−30 pts</span>
-            <span class="hint-toggle" id="h1t">▼ Reveal</span>
-          </div>
-          <div class="hint-body hidden" id="h1b">
-            Run <code>nm stack_smash | grep win</code> to get <code>win()</code>'s exact address. Since there's no PIE the address is fixed — it's the same every run. Also run <code>checksec --file=stack_smash</code> to confirm no canary.
-          </div>
-        </div>
-        <div class="hint-card">
-          <div class="hint-header" onclick="toggleHint(2)">
-            <span>💡 HINT 2</span>
-            <span class="hint-cost tag tag-red">−60 pts</span>
-            <span class="hint-toggle" id="h2t">▼ Reveal</span>
-          </div>
-          <div class="hint-body hidden" id="h2b">
-            The offset to the saved return address is <strong>40 bytes</strong> (32-byte buffer + 8-byte saved RBP). Verify with <code>cyclic(100)</code> in pwntools + GDB. Payload = <code>b'A'*40 + p64(win_addr)</code>.
-          </div>
-        </div>
-        <div class="hint-card">
-          <div class="hint-header" onclick="toggleHint(3)">
-            <span>💡 HINT 3</span>
-            <span class="hint-cost tag tag-purple">−90 pts</span>
-            <span class="hint-toggle" id="h3t">▼ Reveal</span>
-          </div>
-          <div class="hint-body hidden" id="h3b">
-            See the <strong>Step 03 — Build the Exploit</strong> section on the left for the complete pwntools script. Run it: <code>python3 exploit.py</code>. You'll get an interactive shell — then <code>cat flag.txt</code>.
-          </div>
-        </div>
-      </div>
-
-      <!-- Submit -->
-      <div class="sec-divider"><h3>Submit Flag</h3></div>
-      <div class="flag-submit-panel">
-        <div class="form-group flag-input-wrap">
-          <span class="flag-prefix">FlagVault{</span>
-          <input class="form-control" id="flag-input" type="text"
-                 placeholder="your_flag_here" autocomplete="off"/>
-        </div>
-        <button class="btn btn-primary" onclick="submitFlag()" style="width:100%">&gt;_ SUBMIT FLAG</button>
-        <div class="submit-result" id="flag-result"></div>
-      </div>
-
     </div><!-- /right -->
   </div>
 </div>
